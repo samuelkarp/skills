@@ -9,12 +9,12 @@ description: |
   tighten, or clean up wording. Covers framing the reader cannot verify
   (contrast tails, historical framing, restated consequences, answers to
   concerns only the author had), the sentence-level tics that mark
-  model-drafted prose (proposition as modifier, definition by negation,
-  so-chaining, coined terms, method jargon, metaphors, vague filler, fragments
-  and epigram closers), commit subject and body conventions with the
-  Assisted-by trailer, doc altitude and causal attribution, American spelling,
-  how far a review pass should reach, and the claim re-verification that a
-  wording sweep requires.
+  model-drafted prose (proposition as modifier, bare relative clauses,
+  definition by negation, so-chaining, coined terms, method jargon, metaphors,
+  vague filler, fragments and epigram closers), commit subject and body
+  conventions with the Assisted-by trailer, doc altitude and causal
+  attribution, American spelling, how far a review pass should reach, and the
+  claim re-verification that a wording sweep requires.
 ---
 
 # Writing review
@@ -27,8 +27,8 @@ files carry the longer derivations; open one when the summary here is not
 enough.
 
 - [references/register.md](references/register.md): the derivation of the first
-  ten tics, chat tics, coined terms, method jargon, settled verbs, metaphors,
-  filler, spelling.
+  ten tics, bare relative clauses, chat tics, coined terms, method jargon,
+  settled verbs, metaphors, filler, spelling.
 - [references/commit-messages.md](references/commit-messages.md): subject and
   body conventions, trailers, and how to sample Sam's handwritten voice.
 - [references/code-comments.md](references/code-comments.md): what to cut from
@@ -178,7 +178,7 @@ foundation". Name the concrete file, function, or change, or say nothing.
 
 ## Step 3: flatten the register
 
-Seventeen tics. The first ten all appear in one commit body; the full
+Eighteen tics. The first ten all appear in one commit body; the full
 derivation and the target text are in
 [references/register.md](references/register.md), along with the longer
 examples for the rest.
@@ -240,6 +240,27 @@ examples for the rest.
 17. **American spelling, no em or en dashes.** color, behavior, canceled, gray,
     initialize, license, dialog. Spelling includes identifiers and class names:
     a `colourOf` helper carries the wrong spelling into the codebase.
+18. **No "the X a Y verb" relative clauses.** A noun phrase followed by a
+    generic actor and verb, with or without `that` ("the sandbox a caller asks
+    for", "a hook that a test passes to `WithDialer`"), expands a shorter form
+    into a trailing clause. Rewrite depending on whether the actor adds
+    information:
+    - Drop an implied actor for a pre-nominal modifier: "the requested
+      sandbox", "the configured timeout" (not "the timeout a user
+      configured").
+    - Fold a needed actor into a possessive or hyphenated compound: "the
+      caller's path" or "the caller-supplied path" (not "the path a caller
+      passes").
+    - Make the actor the subject, or state the specification directly, for an
+      API type, field, or function: "Callers use `SandboxConfig` to request a
+      sandbox." or "`SandboxConfig` specifies the desired sandbox." (not
+      "`SandboxConfig` describes the sandbox a caller asks for.").
+    Do not fix by inserting `that`: "the sandbox that a caller asks for" keeps
+    the same clause. Drop the actor only when context makes the source
+    unambiguous (Step 5); when multiple sources exist, such as caller input and
+    defaults, keep the qualifier ("the caller-supplied timeout"). A relative
+    clause whose subject is a pronoun referring to the outer subject ("records
+    each connection it accepts") is outside this rule.
 
 ## Step 4: apply the artifact rules
 
@@ -270,8 +291,9 @@ Two failure points, both in [references/claims.md](references/claims.md):
 The review is a reading. When handed a text or a whole diff, read all of it,
 sentence by sentence, against Steps 2 to 5. A correction applies to the
 pattern, not the phrase that was quoted, and most of the patterns above (a
-restated sentence, a coined term, a metaphor, a dropped scope) have no
-searchable string. Ask per Step 0 before going beyond the text handed over.
+restated sentence, a coined term, a metaphor, a "the X a Y verb" clause, a
+dropped scope) have no searchable string. Ask per Step 0 before going beyond
+the text handed over.
 
 The searches below catch some instances a reading missed. They are never the
 check itself, and a clean run does not mean the text passes. Their known blind

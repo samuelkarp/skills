@@ -102,6 +102,10 @@ What to carry over:
 - **Drop the function name when the shape is the point.** GOOD drops
   `oci.LoadJailAllow` for "A separate defined struct with *bool fields is used
   instead"; the diff supplies the location.
+- **Fold trailing actor clauses into the noun.** GOOD turns "a field the
+  container configuration sets" and "a field the configuration omits" into
+  "explicitly set fields" and "unset fields". See
+  [register.md](register.md) for the full rule.
 
 Two boundaries:
 

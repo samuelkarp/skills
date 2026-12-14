@@ -102,3 +102,23 @@ GOOD  it unmounts anything left mounted
 
 No subjectless fragments, no reflexive passive, no em or en dashes. State what
 a thing is, or why it is non-obvious, once, in a plain active sentence.
+
+## Rewrite "the X a Y verb" comments
+
+Go doc comments and field comments often attach a trailing actor clause
+("describes the X a caller asks for"). Put the modifier before the noun or
+state what the symbol specifies directly, keeping the exported name first on a
+Go declaration comment:
+
+```
+BAD   // SandboxConfig describes the sandbox a caller asks for.
+BAD   // SandboxConfig describes the sandbox that a caller asks for.
+GOOD  // SandboxConfig specifies the desired sandbox.
+
+BAD   // CheckPath validates the path a caller passes.
+GOOD  // CheckPath validates the caller-supplied path.
+```
+
+In a non-declaration comment or a second sentence, making the actor the subject
+also works ("Callers use `SandboxConfig` to request a sandbox."). See
+[register.md](register.md) for the scope guard when multiple sources exist.

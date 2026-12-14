@@ -1,6 +1,6 @@
 # Register
 
-The first ten of the seventeen tics in the parent skill all appear in one
+The first ten of the eighteen tics in the parent skill all appear in one
 commit body on runj's `root-allow` branch, "Set the group list before attaching
 to the jail". The register is wrong everywhere: in commit messages, in code
 comments, and in docs.
@@ -247,6 +247,61 @@ into the codebase permanently.
 
 color, behavior, canceled and canceling, center, gray, initialize and
 normalize, license (noun and verb), catalog, dialog, analog, neighbor.
+
+## No "the X a Y verb" relative clauses
+
+A noun phrase followed by a generic actor and verb, with or without `that`,
+expands a modifier, possessive, or direct clause into a trailing relative
+clause. This differs from rule 1 ("Proposition as modifier"), which folds a
+separate assertion into a `that`-clause and splits into two sentences. Here
+splitting into two sentences reads worse ("`SandboxConfig` describes a sandbox.
+A caller asks for it."); fold the clause into the noun phrase or rewrite from
+the actor or specification.
+
+Choose one of three rewrites depending on whether the actor adds information:
+
+- **Drop an implied actor** and use a pre-nominal modifier when context makes
+  the actor obvious:
+
+  ```
+  BAD   Use the timeout a user configured.
+  GOOD  Use the configured timeout.
+  ```
+
+- **Fold a needed actor** into a possessive or hyphenated compound:
+
+  ```
+  BAD   Validate the path a caller passes.
+  GOOD  Validate the caller's path.
+  GOOD  Validate the caller-supplied path.
+
+  BAD   Return the error a check produces.
+  GOOD  Return the check's error.
+
+  BAD   a hook that a test passes to WithDialer
+  GOOD  a test-supplied hook passed to WithDialer
+  ```
+
+- **Make the actor the subject, or state the specification directly**, when
+  describing an API type, config field, or function role:
+
+  ```
+  BAD   SandboxConfig describes the sandbox a caller asks for.
+  GOOD  Callers use SandboxConfig to request a sandbox.
+  GOOD  SandboxConfig specifies the desired sandbox.
+  ```
+
+Three guards hold across all three rewrites:
+
+- **Do not fix by inserting `that`.** Adding `that` keeps the trailing clause
+  intact ("the sandbox that a caller asks for" is still BAD).
+- **Preserve scope (Step 5).** Drop the actor only when context makes the
+  source unambiguous. When callers and defaults both exist, keep the qualifier
+  via a possessive or compound ("the caller-supplied timeout") or state both
+  paths; see [claims.md](claims.md) for "the client the library builds".
+- **Do not flag pronoun subjects referring to the outer subject.** "records each
+  connection it accepts" ties the verb to the sentence's own subject and is
+  outside this rule.
 
 ## Learning the register from a repository
 
