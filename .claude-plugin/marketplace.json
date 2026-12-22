@@ -1,0 +1,69 @@
+{
+  "name": "samuelkarp-skills",
+  "description": "Samuel Karp's agent skills",
+  "owner": {
+    "name": "Samuel Karp"
+  },
+  "plugins": [
+    {
+      "name": "go",
+      "description": "Go style, code review, and test guidance",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./effective-go",
+        "./go-code-review-comments",
+        "./go-test-comments"
+      ]
+    },
+    {
+      "name": "testing",
+      "description": "Deciding which tests are worth writing and keeping",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./test-standards",
+        "./mutation-test-triage"
+      ]
+    },
+    {
+      "name": "writing",
+      "description": "Technical prose and analysis reports",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./writing-review",
+        "./technical-analysis-reports"
+      ]
+    },
+    {
+      "name": "delegation",
+      "description": "Briefing subagents and running implement and review rounds",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./delegation-brief",
+        "./running-rounds"
+      ]
+    },
+    {
+      "name": "email",
+      "description": "Sending email through the gws CLI",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./gws-email"
+      ]
+    },
+    {
+      "name": "sam",
+      "description": "Samuel Karp's personal working preferences",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./working-with-sam",
+        "./memory-audit"
+      ]
+    }
+  ]
+}
